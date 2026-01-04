@@ -1,6 +1,7 @@
 .env
 __pycache__/
 videos/
+musica/
 reel_final.mp4
 voz_temp.mp3
 datos.txt
