@@ -1,54 +1,56 @@
-# 🏍️ AI Moto-Reel Generator
+# 🏍️ AI Moto-Reel Generator (Viral Edition)
 
-Este proyecto es una herramienta de automatización escrita en Python que genera **Instagram Reels** completos a partir de clips de video sin editar.
+Este bot automatiza la creación de contenido para Instagram Reels y YouTube Shorts. Transforma clips de video crudos en piezas virales editadas con:
+* **Guiones de IA** (Ingeniero vs. Biker Sarcástico).
+* **Voces Neurales Ultra-Realistas** (Las famosas voces de TikTok/Reels).
+* **Edición Dinámica** (Música, texto estilo cómic y efectos).
 
-Utiliza Inteligencia Artificial (**Google Gemini**) para generar datos curiosos técnicos, crea una voz en off (**TTS**) y edita el video automáticamente mezclando música de fondo y superponiendo texto.
+## 🚀 Novedades (v2.0)
 
-## 🚀 Características
+* 🎙️ **Voces Virales:** Ya no suena robótico. Ahora usa el motor de Microsoft Edge (gratis) para voces como:
+    * 🇲🇽 **Jorge** (El clásico narrador).
+    * 🇦🇷 **Tomás** (Estilo "Te Lo Resumo").
+    * 🇪🇸 **Álvaro** (Documental serio).
+* 🧠 **Inteligencia Contextual:** Si el guion tiene modismos (ej. "Che"), el script cambia automáticamente el acento.
+* 📱 **Multi-Plataforma:** Genera automáticamente:
+    * `Caption` largo con hashtags para Instagram.
+    * `Título` clickbait corto para YouTube Shorts.
+* 🎨 **Estilo Visual:** Texto fuente `Impact` con borde negro, estilo meme/cómic.
 
-* **Cerebro IA:** Conecta con la API de Gemini para crear guiones únicos, datos curiosos y captions con hashtags estratégicos.
-* **Edición Automática:** Usa `MoviePy` para recortar, redimensionar a formato vertical (9:16) y componer el video.
-* **Audio Inteligente:**
-    * Selección aleatoria de música de fondo.
-    * **Random Start:** Elige un fragmento aleatorio de la canción (no siempre el principio).
-    * **Mezcla (Mixing):** Ajuste automático de volúmenes (Voz 40% / Música 60%).
-* **Renderizado Híbrido:** Intenta usar aceleración por GPU (NVIDIA NVENC) y cambia automáticamente a CPU si falla.
-* **Gestión de Archivos:** Selecciona clips de video y pistas de audio al azar de carpetas locales.
-
-## 📋 Requisitos Previos
+## 📋 Requisitos
 
 1.  **Python 3.10+**
-2.  **ImageMagick** (Necesario para escribir texto sobre el video).
-    * [Descargar para Windows](https://imagemagick.org/script/download.php#windows) (Asegúrate de marcar "Install legacy utilities (convert.exe)" durante la instalación).
-3.  **API Key de Google Gemini** (Gratuita en Google AI Studio).
+2.  **ImageMagick** (Para renderizar texto).
+3.  **FFmpeg** (Instalado vía MoviePy).
+4.  **API Key de Google Gemini**.
 
 ## 🛠️ Instalación
 
-1.  Clona el repositorio:
+1.  **Clonar repositorio:**
     ```bash
-    git clone <tu-repo-url>
+    git clone <tu-repo>
     cd instagram-bot
     ```
 
-2.  Instala las dependencias:
+2.  **Instalar dependencias (Nuevas):**
+    Es importante instalar `edge-tts` y `aiofiles` si no los tienes.
     ```bash
-    pip install moviepy gTTS google-generativeai python-dotenv requests
+    pip install moviepy edge-tts google-generativeai python-dotenv requests gTTS
     ```
 
-3.  Configura tus variables de entorno:
-    Crea un archivo `.env` en la raíz y añade tu clave:
+3.  **Configurar entorno:**
+    Crea un archivo `.env` y pega tu clave:
     ```ini
-    GEMINI_API_KEY=AIzaSyTuClaveSecretaAqui...
+    GEMINI_API_KEY=AIzaSy...TuClaveAqui
     ```
 
-## 📂 Estructura de Carpetas
-
-El script espera la siguiente estructura para funcionar:
+## 📂 Estructura de Archivos
 
 ```text
 /proyecto
-  ├── .env                 # Tu API Key (NO COMPARTIR)
-  ├── script_reals.py      # El código principal
-  ├── /videos              # Pon aquí tus clips de la GoPro/Moto (.mp4)
-  ├── /musica              # Pon aquí tus canciones (.mp3)
-  └── datos.txt            # (Output) Aquí se guarda el caption generado
+  ├── .env                 # API Key (No subir a Git)
+  ├── script_reals.py      # Script principal
+  ├── /videos              # Carpeta con clips de moto (.mp4)
+  ├── /musica              # Carpeta con canciones (.mp3)
+  ├── datos.txt            # Salida de texto (Caption/Título)
+  └── reel_final.mp4       # Video renderizado final
